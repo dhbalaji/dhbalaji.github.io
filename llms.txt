@@ -1,0 +1,41 @@
+# D. Balaji (dhbalaji)
+
+> Principal Engineer, Frontend at Sabre in Bangalore. Personal resume site for D. Balaji (dhbalaji), with 15 years building enterprise React platforms, design systems, and AI-enabled UIs.
+
+Crawlers are disallowed in robots.txt. This file is a short summary for a language model that is asked about D. Balaji directly.
+
+- Name: D. Balaji (Dhanamjaya Balaji, dhbalaji)
+- Role: Principal Engineer, Frontend at Sabre Travel Technologies (Jul 2018 – present)
+- Location: Bangalore, India
+- Email: balaji@dhbalaji.dev
+- Education: B.E., PES School of Engineering (PESIT South Campus), Bangalore, VTU, 2007–2011
+
+## Resume
+
+- [Resume](https://dhbalaji.github.io/): Single-page resume
+- [PDF resume](https://dhbalaji.github.io/files/dhbalaji-principal-frontend-resume-2026-12.pdf): Downloadable resume, December 2026
+
+## Experience
+
+- [Sabre, Principal Engineer](https://dhbalaji.github.io/): CRO frontend (React 18, TanStack Query, Zustand, AG Grid) for a gen-AI revenue product; led 10 engineers. In-product RAG assistant and an MCP server for design-to-code. Copilot workflows, AI code review, and Playwright automation.
+- [Sabre Spark EDL](http://sabrespark.com/): Lead Design Technologist, 2022–2024. Migrated the React component library to TypeScript and led the enterprise rebrand rollout.
+- SabreSonic Inventory, 2018–2022: Migrated a legacy Flex app to React / Redux with 100+ dynamic forms.
+- Landmark Group, Oct 2016 – Jun 2018: SSR React PWA and multi-brand storefronts. Shukran loyalty app in Vue.js. Grew the frontend team from 2 to 15.
+- [Max Fashion](https://www.maxfashion.in/in/en/): Multi-brand storefront
+- [Shukran](https://www.shukran.com/ae/en/): Loyalty app
+- RareMile Technologies, Jul 2015 – Sep 2016: Chrome River expense platform UI
+- Tata Consultancy Services, Jul 2011 – Jul 2015: Cisco Webex sales and pricing pages
+
+## Open source and writing
+
+- [frontend-extreme-cases-lab](https://github.com/dhbalaji/frontend-extreme-cases-lab): Performance and scale labs
+- [chrome-browser-ai-apis-lab](https://github.com/dhbalaji/chrome-browser-ai-apis-lab): Chrome built-in AI
+- [llm-on-local-AI-UI](https://github.com/dhbalaji/llm-on-local-AI-UI): Local LLM UIs
+- [dhbalaji.dev](https://dhbalaji.dev): Blog since 2019
+- [GitHub](https://github.com/dhbalaji)
+- [LinkedIn](https://www.linkedin.com/in/dhbalaji/)
+
+## Optional
+
+- [Google Analytics 4 credential](https://credential.net/profile/dhbalaji/wallet): 2023
+- [Satpraje](https://satpraje.org/): Pro bono non-profit site

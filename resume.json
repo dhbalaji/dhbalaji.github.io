@@ -1,0 +1,289 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/master/schema.json",
+  "basics": {
+    "name": "D. Balaji",
+    "label": "Principal Engineer, Frontend",
+    "image": "https://dhbalaji.github.io/img/dhbalaji.webp",
+    "email": "balaji@dhbalaji.dev",
+    "url": "https://dhbalaji.dev",
+    "summary": "Frontend leader with 15 years of experience building enterprise React platforms, design systems, and AI-enabled user interfaces. Leads frontend architecture for Sabre's AI products and drives AI-assisted development, including MCP, RAG, and Copilot, across teams.",
+    "location": {
+      "city": "Bangalore",
+      "countryCode": "IN"
+    },
+    "profiles": [
+      {
+        "network": "LinkedIn",
+        "username": "dhbalaji",
+        "url": "https://www.linkedin.com/in/dhbalaji/"
+      },
+      {
+        "network": "GitHub",
+        "username": "dhbalaji",
+        "url": "https://github.com/dhbalaji"
+      },
+      {
+        "network": "Website",
+        "username": "dhbalaji",
+        "url": "https://dhbalaji.dev"
+      }
+    ]
+  },
+  "work": [
+    {
+      "name": "Sabre Travel Technologies",
+      "location": "Bangalore, India",
+      "description": "Global travel technology company",
+      "position": "Principal Engineer, Frontend",
+      "url": "https://www.sabre.com/",
+      "startDate": "2024-01",
+      "summary": "Lead frontend architecture for CRO and AI enablement initiatives.",
+      "highlights": [
+        "Architected the CRO frontend on React 18, TanStack Query, Zustand, and AG Grid; led a team of 10 engineers.",
+        "Built an in-product generative-AI assistant using RAG and an MCP server for Figma-to-code workflows.",
+        "Established Copilot workflows, AI-assisted code review, and Playwright automation across teams."
+      ]
+    },
+    {
+      "name": "Sabre Travel Technologies",
+      "location": "Bangalore, India",
+      "position": "Lead Design Technologist",
+      "url": "https://www.sabre.com/",
+      "startDate": "2022-01",
+      "endDate": "2024-12",
+      "summary": "Led Spark EDL, Sabre's React design system.",
+      "highlights": [
+        "Migrated the React component library to TypeScript and modernized its build and distribution.",
+        "Led the enterprise-wide rebrand rollout with reference pull requests and migration guides.",
+        "Built an MCP server for the Spark React library on Cloud Run to support design-to-code workflows."
+      ]
+    },
+    {
+      "name": "Sabre Travel Technologies",
+      "location": "Bangalore, India",
+      "position": "Senior Software Engineer",
+      "url": "https://www.sabre.com/",
+      "startDate": "2018-07",
+      "endDate": "2022-12",
+      "summary": "Worked on SabreSonic Inventory and related frontend platforms.",
+      "highlights": [
+        "Migrated a legacy Flex application to React and Redux.",
+        "Built and maintained React applications with more than 100 dynamic form fields.",
+        "Added SonarQube and accessibility audits and mentored interns."
+      ]
+    },
+    {
+      "name": "Landmark Group",
+      "location": "Bangalore, India",
+      "position": "Frontend Engineer",
+      "url": "https://www.landmarkgroup.com/",
+      "startDate": "2016-10",
+      "endDate": "2018-06",
+      "summary": "Built e-commerce, loyalty, and mobile web experiences across retail brands.",
+      "highlights": [
+        "Launched a server-side-rendered React PWA and multi-brand storefronts for India and the UAE.",
+        "Built the Shukran loyalty application in Vue.js.",
+        "Grew the frontend engineering team from 2 to 15 engineers."
+      ]
+    },
+    {
+      "name": "RareMile Technologies",
+      "position": "Senior UI Developer",
+      "startDate": "2015-07",
+      "endDate": "2016-09",
+      "highlights": [
+        "Built Chrome River's expense platform UI while working on-site with the client.",
+        "Contributed to winning the offshore development contract."
+      ]
+    },
+    {
+      "name": "Tata Consultancy Services",
+      "position": "IT Analyst",
+      "startDate": "2011-07",
+      "endDate": "2015-07",
+      "highlights": [
+        "Built Cisco Webex sales and pricing web pages.",
+        "Integrated marketing analytics into digital sales experiences."
+      ]
+    }
+  ],
+  "volunteer": [
+    {
+      "organization": "Hosur Toastmasters",
+      "position": "Club Secretary",
+      "startDate": "2025-01",
+      "summary": "Supported club administration and community leadership."
+    },
+    {
+      "organization": "Satpraje",
+      "position": "Volunteer Web Developer",
+      "url": "https://satpraje.org/",
+      "summary": "Built and supported a pro bono non-profit website."
+    }
+  ],
+  "education": [
+    {
+      "institution": "PES School of Engineering (PESIT South Campus)",
+      "url": "https://pes.edu/",
+      "studyType": "Bachelor of Engineering",
+      "startDate": "2007-01",
+      "endDate": "2011-12",
+      "courses": [
+        "Visvesvaraya Technological University"
+      ]
+    }
+  ],
+  "awards": [],
+  "certificates": [
+    {
+      "name": "Google Analytics 4",
+      "date": "2023",
+      "issuer": "Google",
+      "url": "https://credential.net/profile/dhbalaji/wallet"
+    },
+    {
+      "name": "Toastmasters Advanced Communicator Bronze",
+      "issuer": "Toastmasters International",
+      "url": "https://www.credential.net/869002d0-cc03-421b-aac7-2e6f20317c4b"
+    },
+    {
+      "name": "Toastmasters Competent Leader",
+      "issuer": "Toastmasters International",
+      "url": "https://www.credential.net/e50bc35b-eb7f-4857-8856-9fedce9aef03"
+    },
+    {
+      "name": "Toastmasters Competent Communicator",
+      "issuer": "Toastmasters International",
+      "url": "https://www.credential.net/dfbe87e0-9529-40d7-bc38-ca610988a2b0"
+    }
+  ],
+  "publications": [],
+  "skills": [
+    {
+      "name": "AI",
+      "level": "Advanced",
+      "keywords": [
+        "MCP servers",
+        "RAG chat interfaces",
+        "GitHub Copilot instructions",
+        "Copilot agents",
+        "AI code review"
+      ]
+    },
+    {
+      "name": "Frontend",
+      "level": "Expert",
+      "keywords": [
+        "TypeScript",
+        "React 18",
+        "Next.js",
+        "TanStack Query",
+        "Zustand",
+        "Redux",
+        "Vue.js"
+      ]
+    },
+    {
+      "name": "UI Platforms",
+      "level": "Advanced",
+      "keywords": [
+        "Design systems",
+        "Spark EDL",
+        "Storybook",
+        "AG Grid",
+        "Highcharts"
+      ]
+    },
+    {
+      "name": "Quality",
+      "level": "Advanced",
+      "keywords": [
+        "Vitest",
+        "Jest",
+        "React Testing Library",
+        "Playwright",
+        "Core Web Vitals",
+        "WCAG"
+      ]
+    },
+    {
+      "name": "Cloud and Build",
+      "level": "Advanced",
+      "keywords": [
+        "Google Cloud Run",
+        "GitHub Actions",
+        "TeamCity",
+        "Rollup",
+        "Webpack",
+        "Node.js"
+      ]
+    },
+    {
+      "name": "Leadership",
+      "level": "Advanced",
+      "keywords": [
+        "Architecture",
+        "Hiring",
+        "Mentoring",
+        "Technical speaking",
+        "Engineering enablement"
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "language": "English",
+      "fluency": "Professional working proficiency"
+    }
+  ],
+  "interests": [],
+  "references": [],
+  "projects": [
+    {
+      "name": "frontend-extreme-cases-lab",
+      "description": "Performance and scale laboratories for frontend engineering.",
+      "url": "https://github.com/dhbalaji/frontend-extreme-cases-lab",
+      "keywords": [
+        "Frontend",
+        "Performance",
+        "Web"
+      ]
+    },
+    {
+      "name": "chrome-browser-ai-apis-lab",
+      "description": "Experiments with Chrome's built-in AI APIs.",
+      "url": "https://github.com/dhbalaji/chrome-browser-ai-apis-lab",
+      "keywords": [
+        "Chrome",
+        "Browser AI",
+        "JavaScript"
+      ]
+    },
+    {
+      "name": "llm-on-local-AI-UI",
+      "description": "User interfaces for running and interacting with local large language models.",
+      "url": "https://github.com/dhbalaji/llm-on-local-AI-UI",
+      "keywords": [
+        "LLM",
+        "Local AI",
+        "React"
+      ]
+    },
+    {
+      "name": "dhbalaji.dev",
+      "description": "Technical blog and writing portfolio maintained since 2019.",
+      "url": "https://dhbalaji.dev",
+      "keywords": [
+        "Blog",
+        "Frontend",
+        "Engineering"
+      ],
+      "startDate": "2019"
+    }
+  ],
+  "meta": {
+    "canonical": "https://dhbalaji.github.io/resume.json",
+    "version": "1.0.0",
+    "lastModified": "2026-12-21"
+  }
+}
