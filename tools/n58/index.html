@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>N58 Watch Sync</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #131c31;
+      --border: #22304e;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.45;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; }
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #1e293b;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .badge.connected { background: rgba(34, 197, 94, 0.15); color: var(--ok); border-color: rgba(34, 197, 94, 0.4); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .card h2 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .clock {
+      font-size: 2.1rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .date { color: var(--muted); font-size: 0.9rem; margin-bottom: 12px; }
+    .row { display: flex; gap: 10px; align-items: center; }
+    .row + .row { margin-top: 10px; }
+    button {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #1e293b;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.06s ease, opacity 0.15s ease;
+    }
+    button:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.primary { background: var(--accent-dark); border-color: var(--accent); color: #fff; }
+    button.danger { background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.4); color: #fca5a5; }
+    label.check {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(34, 48, 78, 0.6);
+      font-size: 0.93rem;
+    }
+    label.check:last-of-type { border-bottom: none; }
+    input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--accent); }
+    .slider-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      font-size: 0.9rem;
+    }
+    .slider-row input[type="range"] { flex: 1; accent-color: var(--accent); }
+    .slider-val { min-width: 34px; text-align: right; font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 600; }
+    .hint { font-size: 0.8rem; color: var(--muted); margin-top: 8px; }
+    .battery-val { font-size: 1.5rem; font-weight: 700; color: var(--ok); }
+    #log {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      background: #070b14;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      max-height: 150px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+      color: #cbd5e1;
+    }
+    .warn-box {
+      display: none;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+    .inline-opt {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>N58 Watch Sync</h1>
+    <span id="statusBadge" class="badge">Disconnected</span>
+  </header>
+
+  <div id="unsupportedWarn" class="warn-box">
+    Web Bluetooth is not available in this browser or context. Open this page in <strong>Chrome on Android</strong> over <code>https://</code> or <code>http://localhost</code> (not <code>file://</code>).
+  </div>
+
+  <div class="card">
+    <h2>Connection</h2>
+    <div class="row">
+      <button id="btnConnect" class="primary">Connect N58 Watch</button>
+      <button id="btnDisconnect" class="danger" disabled style="max-width: 120px;">Disconnect</button>
+    </div>
+    <label class="inline-opt">
+      <input type="checkbox" id="chkAllDevices" />
+      Show all Bluetooth devices (if N58 doesn't appear)
+    </label>
+  </div>
+
+  <div class="card">
+    <h2>Time Sync</h2>
+    <div id="liveClock" class="clock">--:--:--</div>
+    <div id="liveDate" class="date">---</div>
+    <button id="btnSyncTime" class="primary" disabled>Sync Phone Time to Watch</button>
+    <p class="hint">Sends the exact WearHeart <code>0xAB ... 0x01</code> packed timestamp command to characteristic <code>00000002</code>.</p>
+  </div>
+
+  <div class="card">
+    <h2>Quick Actions</h2>
+    <div class="row">
+      <button id="btnFindStart" disabled>Vibrate / Find Watch</button>
+      <button id="btnFindStop" disabled>Stop</button>
+    </div>
+    <div class="row">
+      <button id="btnBattery" disabled>Read Battery</button>
+      <div id="batteryOut" class="battery-val" style="min-width: 82px; text-align: center;">--%</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Watch Settings</h2>
+    <label class="check"><span>12/24h Format Flag (bit 7)</span><input type="checkbox" id="swTimeFmt" checked /></label>
+    <label class="check"><span>Units Flag — km / mi (bit 6)</span><input type="checkbox" id="swUnit" /></label>
+    <label class="check"><span>Raise Wrist to Wake (bit 5)</span><input type="checkbox" id="swRaise" checked /></label>
+    <label class="check"><span>Turn Wrist to Wake (bit 4)</span><input type="checkbox" id="swTurn" /></label>
+    <label class="check"><span>Auto Heart Rate (bit 3)</span><input type="checkbox" id="swHr" /></label>
+    <label class="check"><span>Do Not Disturb (bit 2)</span><input type="checkbox" id="swDnd" /></label>
+    <label class="check"><span>Extra / Hourly Flag (bit 1)</span><input type="checkbox" id="swExtra" /></label>
+    <div class="slider-row">
+      <span>Brightness</span>
+      <input type="range" id="rngBright" min="1" max="5" value="3" />
+      <span id="valBright" class="slider-val">3</span>
+    </div>
+    <div class="slider-row">
+      <span>Screen Timeout (s)</span>
+      <input type="range" id="rngTimeout" min="3" max="15" value="5" />
+      <span id="valTimeout" class="slider-val">5s</span>
+    </div>
+    <div class="row" style="margin-top: 10px;">
+      <button id="btnApplySettings" disabled>Apply Settings to Watch</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Packet Log</h2>
+    <div id="log">Ready. Extracted protocol from WearHeart 1.0.76 (Lam.c1 / I0 / f / a / r).</div>
+  </div>
+
+  <script>
+    // Verified GATT UUIDs from com.zjw.wearheart 1.0.76 (BleService.<clinit>)
+    const SERVICE_UUID = "00000001-0000-1000-8000-00805f9b34fb";
+    const WRITE_UUID   = "00000002-0000-1000-8000-00805f9b34fb";
+    const NOTIFY_UUID  = "00000003-0000-1000-8000-00805f9b34fb";
+
+    let device = null;
+    let writeChar = null;
+    let notifyChar = null;
+
+    const $ = (id) => document.getElementById(id);
+    const hex = (arr) => Array.from(arr, (b) => b.toString(16).padStart(2, "0").toUpperCase()).join(" ");
+
+    function log(msg) {
+      const t = new Date().toLocaleTimeString();
+      const el = $("log");
+      el.textContent = `[${t}] ${msg}\n` + el.textContent;
+    }
+
+    function setConnected(ok, name = "") {
+      const badge = $("statusBadge");
+      badge.textContent = ok ? (name || "Connected") : "Disconnected";
+      badge.classList.toggle("connected", ok);
+      $("btnConnect").disabled = ok;
+      $("btnDisconnect").disabled = !ok;
+      ["btnSyncTime", "btnFindStart", "btnFindStop", "btnBattery", "btnApplySettings"].forEach(
+        (id) => ($(id).disabled = !ok)
+      );
+    }
+
+    // Live clock
+    function updateClock() {
+      const now = new Date();
+      $("liveClock").textContent = now.toLocaleTimeString([], { hour12: false });
+      $("liveDate").textContent = now.toLocaleDateString([], {
+        weekday: "long", year: "numeric", month: "long", day: "numeric"
+      });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    $("rngBright").addEventListener("input", (e) => ($("valBright").textContent = e.target.value));
+    $("rngTimeout").addEventListener("input", (e) => ($("valTimeout").textContent = e.target.value + "s"));
+
+    if (!navigator.bluetooth) {
+      $("unsupportedWarn").style.display = "block";
+    }
+
+    // Exact N58 setTime packet (Lam.c1() from WearHeart 1.0.76)
+    function buildSetTimePacket(date = new Date()) {
+      const y = date.getFullYear() % 100;
+      const m = date.getMonth() + 1;
+      const d = date.getDate();
+      const H = date.getHours();
+      const M = date.getMinutes();
+      const S = date.getSeconds();
+
+      const b0 = ((y << 2) | (m >> 2)) & 0xff;
+      const b1 = (((m & 0x03) << 6) | (d << 1) | (H >> 4)) & 0xff;
+      const b2 = (((H & 0x0f) << 4) | (M >> 2)) & 0xff;
+      const b3 = (((M & 0x03) << 6) | S) & 0xff;
+
+      return new Uint8Array([
+        0xab, 0x00, 0x00, 0x09, 0x00, 0x00, 0x00, 0x00,
+        0x01, 0x00, 0x01, 0x00, 0x04,
+        b0, b1, b2, b3
+      ]);
+    }
+
+    // Exact N58 switches/settings packet (Lam.I0() from WearHeart 1.0.76)
+    function buildSettingsPacket() {
+      let flags = 0;
+      if ($("swTimeFmt").checked) flags |= 0x80;
+      if ($("swUnit").checked)    flags |= 0x40;
+      if ($("swRaise").checked)   flags |= 0x20;
+      if ($("swTurn").checked)    flags |= 0x10;
+      if ($("swHr").checked)      flags |= 0x08;
+      if ($("swDnd").checked)     flags |= 0x04;
+      if ($("swExtra").checked)   flags |= 0x02;
+
+      const theme = 0;
+      const skin = 0;
+      const brightness = parseInt($("rngBright").value, 10) & 0x0f;
+      const timeout = parseInt($("rngTimeout").value, 10) & 0x0f;
+
+      const byte14 = ((theme << 5) | (skin << 2)) & 0xff;
+      const byte15 = ((brightness << 4) | timeout) & 0xff;
+
+      return new Uint8Array([
+        0xab, 0x00, 0x00, 0x07, 0x00, 0x00, 0x00, 0x00,
+        0x01, 0x00, 0x1e, 0x00, 0x03,
+        flags, byte14, byte15
+      ]);
+    }
+
+    // Exact N58 find watch (Lam.f() / Lam.a())
+    const CMD_FIND_START = new Uint8Array([0xab, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x19, 0x00, 0x01, 0x01]);
+    const CMD_FIND_STOP  = new Uint8Array([0xab, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x19, 0x00, 0x01, 0x00]);
+    // Exact N58 get battery (Lam.r())
+    const CMD_BATTERY    = new Uint8Array([0xab, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x1c, 0x00, 0x00]);
+
+    async function sendPacket(bytes, label) {
+      if (!writeChar) throw new Error("Not connected");
+      log(`TX (${label}): ${hex(bytes)}`);
+      if (writeChar.properties.writeWithoutResponse && !writeChar.properties.write) {
+        await writeChar.writeValueWithoutResponse(bytes);
+      } else {
+        await writeChar.writeValue(bytes);
+      }
+    }
+
+    function onNotify(event) {
+      const data = new Uint8Array(event.target.value.buffer);
+      log(`RX: ${hex(data)}`);
+      // Parse battery response (0xAB ... cmd 0x1C)
+      if (data.length >= 14 && data[0] === 0xab && data[10] === 0x1c) {
+        const pct = data[13];
+        if (pct >= 0 && pct <= 100) {
+          $("batteryOut").textContent = `${pct}%`;
+          log(`Battery: ${pct}%`);
+        }
+      }
+    }
+
+    $("btnConnect").addEventListener("click", async () => {
+      try {
+        const opts = $("chkAllDevices").checked
+          ? { acceptAllDevices: true, optionalServices: [SERVICE_UUID] }
+          : { filters: [{ namePrefix: "N58" }, { services: [SERVICE_UUID] }], optionalServices: [SERVICE_UUID] };
+
+        log("Scanning for N58 watch...");
+        device = await navigator.bluetooth.requestDevice(opts);
+        device.addEventListener("gattserverdisconnected", () => {
+          setConnected(false);
+          writeChar = null;
+          notifyChar = null;
+          log("Disconnected.");
+        });
+
+        log(`Connecting to ${device.name || device.id}...`);
+        const server = await device.gatt.connect();
+        const service = await server.getPrimaryService(SERVICE_UUID);
+        writeChar = await service.getCharacteristic(WRITE_UUID);
+        try {
+          notifyChar = await service.getCharacteristic(NOTIFY_UUID);
+          await notifyChar.startNotifications();
+          notifyChar.addEventListener("characteristicvaluechanged", onNotify);
+          log("Notifications enabled on 00000003.");
+        } catch (e) {
+          log("Notify warning: " + e.message);
+        }
+        setConnected(true, device.name || "Connected");
+        log("Connected! Ready to sync.");
+      } catch (e) {
+        log("Connect error: " + e.message);
+      }
+    });
+
+    $("btnDisconnect").addEventListener("click", () => {
+      if (device && device.gatt.connected) device.gatt.disconnect();
+    });
+
+    $("btnSyncTime").addEventListener("click", async () => {
+      try {
+        await sendPacket(buildSetTimePacket(new Date()), "SET_TIME");
+        log("Time synced to watch.");
+      } catch (e) { log("Error: " + e.message); }
+    });
+
+    $("btnFindStart").addEventListener("click", () => sendPacket(CMD_FIND_START, "FIND_START").catch(e => log(e.message)));
+    $("btnFindStop").addEventListener("click", () => sendPacket(CMD_FIND_STOP, "FIND_STOP").catch(e => log(e.message)));
+    $("btnBattery").addEventListener("click", () => sendPacket(CMD_BATTERY, "GET_BATTERY").catch(e => log(e.message)));
+    $("btnApplySettings").addEventListener("click", () => sendPacket(buildSettingsPacket(), "SET_SWITCHES").catch(e => log(e.message)));
+  </script>
+</body>
+</html>
