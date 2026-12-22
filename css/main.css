@@ -179,6 +179,7 @@ h1 .handle { font-weight: 400; color: var(--muted); font-size: .6em; }
     white-space: nowrap;
 }
 .button:hover { color: #fff; filter: brightness(1.1); }
+button.button { font: inherit; cursor: pointer; }
 .button.secondary { background: transparent; color: var(--brand); border: 2px solid var(--brand); }
 @media (prefers-color-scheme: dark) {
     .button, .button:hover { color: #121014; }

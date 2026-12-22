@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        font-family: "Inter", system-ui, sans-serif;
+        color: #ece8f0;
+        background:
+            radial-gradient(900px 500px at 85% -10%, rgba(206, 147, 216, .35), transparent 60%),
+            radial-gradient(700px 500px at -10% 110%, rgba(106, 27, 154, .55), transparent 60%),
+            linear-gradient(115deg, #2d0a4e 0%, #4a148c 55%, #6a1b9a 100%);
+    }
+    .card {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        display: flex;
+        align-items: center;
+        gap: 64px;
+        padding: 0 90px;
+    }
+    .words {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-wrap: wrap;
+        align-content: space-between;
+        padding: 40px 60px;
+        font-family: "Space Grotesk", sans-serif;
+        font-weight: 600;
+        font-size: 30px;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        color: rgba(236, 232, 240, .07);
+        pointer-events: none;
+    }
+    .words span { white-space: nowrap; }
+    .photo {
+        flex: none;
+        width: 240px;
+        height: 240px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 6px solid rgba(206, 147, 216, .5);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, .4);
+    }
+    .text { position: relative; z-index: 1; }
+    .name {
+        font-family: "Space Grotesk", sans-serif;
+        font-weight: 700;
+        font-size: 76px;
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+    }
+    .handle {
+        font-family: "JetBrains Mono", monospace;
+        font-weight: 500;
+        font-size: 26px;
+        color: #ce93d8;
+        margin-top: 6px;
+    }
+    .title {
+        font-family: "Space Grotesk", sans-serif;
+        font-weight: 600;
+        font-size: 34px;
+        margin-top: 26px;
+        color: #fff;
+    }
+    .title em { font-style: normal; color: #e1bee7; }
+    .meta {
+        margin-top: 30px;
+        display: flex;
+        gap: 28px;
+        font-size: 22px;
+        color: rgba(236, 232, 240, .75);
+    }
+    .meta span { display: flex; align-items: center; gap: 10px; }
+    .meta svg { width: 22px; height: 22px; }
+    .rule {
+        margin-top: 34px;
+        width: 120px;
+        height: 5px;
+        border-radius: 3px;
+        background: linear-gradient(90deg, #ce93d8, #6a1b9a);
+    }
+</style>
+</head>
+<body>
+<div class="card">
+    <div class="words" aria-hidden="true">
+        <span>Design Systems</span><span>Scaled React</span><span>Frontend Architecture</span>
+        <span>TypeScript</span><span>React</span><span>HTML</span><span>CSS</span><span>JavaScript</span>
+        <span>Angular</span><span>Vue.js</span><span>Node.js</span><span>Web Components</span>
+        <span>Accessibility</span><span>Performance</span><span>Open Source</span>
+    </div>
+    <img class="photo" src="img/dhbalaji.webp" alt="">
+    <div class="text">
+        <div class="name">D. Balaji</div>
+        <div class="handle">@dhbalaji</div>
+        <div class="title">Principal Engineer, Frontend <em>- Sabre</em></div>
+        <div class="meta">
+            <span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                Bangalore, India
+            </span>
+            <span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>
+                balaji@dhbalaji.dev
+            </span>
+        </div>
+        <div class="rule"></div>
+    </div>
+</div>
+</body>
+</html>
